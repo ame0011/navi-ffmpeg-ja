@@ -1,0 +1,21 @@
+% ffmpeg, pipe
+
+# 標準入力から受け取り、標準出力へ出力する。0は標準入力を表し、1は標準出力、2はエラー出力、-と書くか何も書かなかったら自動判定。
+ffmpeg -i pipe: pipe:1
+
+# 標準入力から受け取り、ファイルへ出力する。
+ffmpeg -i pipe: output.mp4
+
+# ファイルを受け取り、標準出力へ出力する。
+ffmpeg -i input.mp4 pipe:1
+
+# ファイルを受け取り、エラー出力へ出力する。
+ffmpeg -i input.mp4 pipe:2
+
+% ffmpeg, libx264, encode
+
+# x264でエンコードする際に使用可能なオプションを表示する。
+ffmpeg -h encoder=libx264
+
+# 利用可能なフォーマットの一覧を表示する。
+ffmpeg -formats
